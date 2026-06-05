@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tci-optimize"
+version = "0.1.0"
+description = "Global optimization via Tensor Cross Interpolation + local refinement"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy",
+    "scipy",
+]
+
+# NOTE: xfacpy is a REQUIRED runtime dependency but is NOT on PyPI.
+# Build it from https://github.com/tensor4all/xfac and put its python
+# bindings on your PYTHONPATH. See README.
+
+[project.optional-dependencies]
+benchmark = ["cma"]
+
+[tool.setuptools.packages.find]
+include = ["tci_optimize*"]
